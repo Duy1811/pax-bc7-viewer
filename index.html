@@ -123,7 +123,6 @@ try{
    spriteSummary.textContent='Tìm thấy '+fmt(components.length)+' vùng đạt điều kiện. Sắp xếp theo diện tích giảm dần.';
    spriteList.querySelectorAll('[data-sprite]').forEach(b=>b.addEventListener('click',()=>{
     const c=components.find(v=>v.id===Number(b.dataset.sprite));if(!c)return;
-    const crop=document.createElement('canvas');crop.width=c.w;crop.height=c.h;crop.getContext('2d').putImageData(new ImageData(source.slice((c.y*a.w+c.x)*4,((c.y+c.h-1)*a.w+c.x+c.w)*4),c.w,c.h),0,0);
     const png=document.createElement('canvas');png.width=c.w;png.height=c.h;const ctx=png.getContext('2d');
     const image=ctx.createImageData(c.w,c.h);for(let yy=0;yy<c.h;yy++)for(let xx=0;xx<c.w;xx++){const si=((c.y+yy)*a.w+c.x+xx)*4,di=(yy*c.w+xx)*4;image.data.set(source.subarray(si,si+4),di);}ctx.putImageData(image,0,0);
     png.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='PAX_'+a.id+'_vung_'+c.id+'.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);},'image/png');
