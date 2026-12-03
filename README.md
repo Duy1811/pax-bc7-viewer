@@ -1,4 +1,4 @@
-# PAX Atlas Analyzer V1.1
+# PAX Sprite Analyzer V1.2
 
 Công cụ web tiếng Việt để giải mã và phân tích 7 Atlas BC7 của PAX Studio. Chạy trong trình duyệt iPhone; tệp BC7 được xử lý cục bộ.
 
