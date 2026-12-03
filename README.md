@@ -1,4 +1,4 @@
-# PAX Atlas Analyzer V1.0
+# PAX Atlas Analyzer V1.1
 
 Công cụ web tiếng Việt để giải mã và phân tích 7 Atlas BC7 của PAX Studio. Chạy trong trình duyệt iPhone; tệp BC7 được xử lý cục bộ.
 
@@ -12,12 +12,20 @@ Công cụ web tiếng Việt để giải mã và phân tích 7 Atlas BC7 của
 6. Kéo thanh phóng to từ 1× đến 8×. Vùng ảnh có thể cuộn khi phóng lớn.
 7. Nhấn **Lưu PNG đang xem** để lưu hình đang hiển thị ở độ phân giải pixel gốc.
 8. Nhấn **Tải báo cáo phân tích (.txt)** để xuất thống kê của Atlas.
+9. Trong **Phát hiện vùng hình (Sprite)**, đặt ngưỡng Alpha và diện tích tối thiểu, rồi nhấn **Phát hiện vùng**.
+10. Xem tọa độ X/Y, chiều rộng/cao và số pixel của từng vùng; có thể tải PNG cắt theo khung chữ nhật của vùng hoặc xuất danh sách vùng thành TXT.
 
 ## Thống kê
 
 Báo cáo gồm tổng số điểm ảnh, điểm ảnh trong suốt hoàn toàn, điểm ảnh có độ đục, pixel gần trắng, pixel gần đen, pixel có sắc màu và Alpha bán trong suốt.
 
 Các ngưỡng thống kê: gần trắng RGB ≥ 245; gần đen RGB ≤ 10; pixel có sắc màu khi chênh lệch kênh RGB lớn hơn 24.
+
+## Phát hiện vùng hình
+
+Công cụ quét mặt nạ Alpha bằng thuật toán thành phần liên thông 8 hướng. Mặc định nhận pixel có Alpha > 8 và bỏ vùng nhỏ hơn 12 pixel. Có thể thay đổi cả hai ngưỡng. Kết quả cung cấp hộp giới hạn (bounding box), tọa độ, kích thước và diện tích pixel; cho phép xuất danh sách TXT và từng ảnh PNG cắt theo khung vùng.
+
+**Giới hạn quan trọng:** một vùng liên thông không đồng nghĩa chắc chắn với một sprite. Các sprite chạm nhau có thể bị gộp; một sprite có lỗ hoặc phần rời có thể được chia thành nhiều vùng. Đây là công cụ tạo ứng viên để kiểm tra, không phải bộ giải mã cấu trúc Sprite/Unity.
 
 ## Quyền riêng tư
 
