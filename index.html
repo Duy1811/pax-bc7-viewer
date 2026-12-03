@@ -4,30 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111827">
-<title>PAX BC7 Viewer</title>
+<title>PAX Atlas Analyzer V1.0</title>
 <style>
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0b1220;color:#edf2f7}
-*{box-sizing:border-box}body{margin:0;padding:20px 14px 48px;max-width:850px;margin-inline:auto}
-header{padding:14px 2px 22px}h1{font-size:27px;margin:0 0 8px}p{color:#b8c4d6;line-height:1.5}
-.notice{background:#172338;border:1px solid #30435f;border-radius:12px;padding:13px;margin:12px 0 20px}
+*{box-sizing:border-box}body{margin:0;padding:18px 13px 48px;max-width:920px;margin-inline:auto}
+header{padding:12px 2px 18px}h1{font-size:26px;margin:0 0 8px}h2{font-size:18px;margin:0 0 5px}h3{font-size:14px;margin:15px 0 8px}
+p{color:#b8c4d6;line-height:1.5}.notice{background:#172338;border:1px solid #30435f;border-radius:12px;padding:13px;margin:12px 0 18px}
 .atlas{background:#121d2e;border:1px solid #26364d;border-radius:14px;padding:14px;margin:14px 0}
-h2{font-size:17px;margin:0 0 5px}.meta{font-size:13px;color:#aab8ca;margin:0 0 12px}
-input[type=file]{width:100%;font-size:14px;margin:4px 0 10px;color:#cbd5e1}
-button,.save{display:inline-block;border:0;border-radius:9px;background:#2563eb;color:white;padding:11px 14px;font-weight:600;text-decoration:none;font-size:14px}
+.meta,.muted{font-size:12px;color:#aab8ca;margin:0 0 12px}
+input[type=file]{width:100%;font-size:14px;margin:5px 0 10px;color:#cbd5e1}
+button,.save{display:inline-block;border:0;border-radius:8px;background:#2563eb;color:white;padding:10px 12px;font-weight:600;text-decoration:none;font-size:13px;margin:3px 4px 3px 0}
 button:disabled{opacity:.45}.status{font-size:13px;color:#aab8ca;min-height:20px;margin:8px 0}
-.preview{display:none;margin-top:12px;background-color:#fff;background-image:linear-gradient(45deg,#bbb 25%,transparent 25%),linear-gradient(-45deg,#bbb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#bbb 75%),linear-gradient(-45deg,transparent 75%,#bbb 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;overflow:auto;border-radius:8px;padding:8px}
-canvas{display:block;max-width:100%;height:auto;image-rendering:pixelated;margin:auto}
-.save{display:none;margin-top:10px;background:#166534}.foot{font-size:12px;color:#8796aa;margin-top:24px}
+.tools{display:none;border-top:1px solid #30415a;margin-top:14px;padding-top:10px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.controls button{background:#34445c}.controls button.active{background:#2563eb}
+.check{display:inline-flex;align-items:center;gap:5px;background:#1c2b40;padding:7px 9px;border-radius:8px;font-size:13px}
+.check input{accent-color:#3b82f6}.zoom{width:100%;max-width:260px;vertical-align:middle}
+.preview{display:none;margin-top:12px;background-color:#fff;overflow:auto;border-radius:8px;padding:8px;min-height:80px}
+.preview.bg-checker{background-color:#fff;background-image:linear-gradient(45deg,#bbb 25%,transparent 25%),linear-gradient(-45deg,#bbb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#bbb 75%),linear-gradient(-45deg,transparent 75%,#bbb 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.preview.bg-white{background:#fff}.preview.bg-black{background:#000}.preview.bg-gray{background:#808080}
+canvas{display:block;max-width:none;height:auto;image-rendering:pixelated;margin:0 auto}
+.save{display:none;margin-top:10px;background:#166534}.report{background:#475569}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.stat{background:#1b2a3e;border-radius:8px;padding:9px;font-size:12px;color:#b8c4d6}
+.stat strong{display:block;color:#fff;font-size:16px;margin-top:3px;font-variant-numeric:tabular-nums}
+.foot{font-size:12px;color:#8796aa;margin-top:24px}
 </style>
 </head>
 <body>
 <header>
-<h1>PAX BC7 Viewer</h1>
-<p>Công cụ xem trước Atlas BC7 của PAX Studio. Chọn tệp .bc7 đã xuất từ iPhone, giải mã ngay trong trình duyệt và lưu ảnh PNG.</p>
+<h1>PAX Atlas Analyzer V1.0</h1>
+<p>Công cụ phân tích Atlas BC7 của PAX Studio. Giải mã và xử lý ngay trên iPhone; xem từng kênh màu, kiểm tra Alpha, phóng to điểm ảnh và xuất báo cáo.</p>
 </header>
-<div class="notice"><strong>Quyền riêng tư:</strong> Tệp được đọc và xử lý ngay trên thiết bị. Công cụ không gửi dữ liệu Atlas lên GitHub hay máy chủ. Cần Internet để tải bộ giải mã lần đầu.</div>
+<div class="notice"><strong>Quyền riêng tư:</strong> Tệp BC7 được đọc và xử lý ngay trên thiết bị. Công cụ không tải Atlas lên GitHub hay máy chủ. Cần Internet để tải thư viện giải mã lần đầu.</div>
 <div id="app"><p>Đang tải bộ giải mã BC7…</p></div>
-<p class="foot">PAX Studio · BC7 Viewer V1.0 · Bộ giải mã tex-decoder 2.0.0 (MIT). Tệp game gốc không bị thay đổi.</p>
+<p class="foot">PAX Studio · Atlas Analyzer V1.0 · tex-decoder 2.0.0 (MIT). Phân tích PNG và báo cáo chỉ phản ánh dữ liệu texture đã giải mã; không tự xác nhận cách Unity ghép hoặc hiển thị Atlas trong game.</p>
 <script type="module">
 const app=document.getElementById('app');
 const atlases=[
@@ -39,37 +50,53 @@ const atlases=[
 {id:'character',name:'Nhân vật',file:'sharedassets2_assets_PathID_43.bc7',w:1024,h:1024},
 {id:'sport',name:'Cảnh thể thao',file:'sharedassets2_assets_PathID_44.bc7',w:512,h:512}
 ];
+const fmt=n=>n.toLocaleString('vi-VN');
 try{
  const {decodeBC7}=await import('https://esm.sh/tex-decoder@2.0.0');
  app.innerHTML='';
  for(const a of atlases){
   const card=document.createElement('section');card.className='atlas';
-  card.innerHTML='<h2>'+a.name+'</h2><p class="meta">'+a.w+' × '+a.h+' · '+a.file+'</p><input type="file" accept=".bc7,application/octet-stream" aria-label="Chọn tệp '+a.name+'"><button disabled>Giải mã và xem ảnh</button><div class="status">Chưa chọn tệp.</div><div class="preview"><canvas></canvas></div><a class="save" download="PAX_'+a.id+'_Atlas.png">Lưu ảnh PNG</a>';
+  card.innerHTML='<h2>'+a.name+'</h2><p class="meta">'+a.w+' × '+a.h+' · '+a.file+'</p><input type="file" accept=".bc7,application/octet-stream" aria-label="Chọn tệp '+a.name+'"><button class="decode" disabled>Giải mã và phân tích</button><div class="status">Chưa chọn tệp.</div><div class="tools"><h3>Nền xem ảnh</h3><div class="controls bg-controls"><button data-bg="checker" class="active">Caro</button><button data-bg="white">Trắng</button><button data-bg="black">Đen</button><button data-bg="gray">Xám</button></div><h3>Kênh màu</h3><div class="controls"><label class="check"><input type="checkbox" data-channel="0" checked> Đỏ (R)</label><label class="check"><input type="checkbox" data-channel="1" checked> Lục (G)</label><label class="check"><input type="checkbox" data-channel="2" checked> Lam (B)</label><label class="check"><input type="checkbox" data-channel="3" checked> Alpha</label></div><h3>Phóng to</h3><label class="muted">Mức phóng: <strong class="zoom-label">1×</strong></label><br><input class="zoom" type="range" min="1" max="8" step="1" value="1"><div class="preview bg-checker"><canvas></canvas></div><h3>Thống kê điểm ảnh</h3><div class="stats"></div><a class="save" download="PAX_'+a.id+'_Atlas.png">Lưu PNG đang xem</a><button class="report">Tải báo cáo phân tích (.txt)</button></div>';
   app.append(card);
-  const input=card.querySelector('input'),button=card.querySelector('button'),status=card.querySelector('.status'),preview=card.querySelector('.preview'),canvas=card.querySelector('canvas'),save=card.querySelector('.save');
-  let selected=null;
-  input.addEventListener('change',()=>{selected=input.files?.[0]||null;button.disabled=!selected;status.textContent=selected?'Đã chọn: '+selected.name+' ('+selected.size.toLocaleString('vi-VN')+' byte).':'Chưa chọn tệp.';preview.style.display='none';save.style.display='none';});
-  button.addEventListener('click',async()=>{
-   if(!selected)return;
-   button.disabled=true;status.textContent='Đang đọc và giải mã…';
+  const input=card.querySelector('input[type=file]'),decode=card.querySelector('.decode'),status=card.querySelector('.status'),tools=card.querySelector('.tools'),preview=card.querySelector('.preview'),canvas=card.querySelector('canvas'),save=card.querySelector('.save'),stats=card.querySelector('.stats'),zoom=card.querySelector('.zoom'),zoomLabel=card.querySelector('.zoom-label');
+  let selected=null,source=null,analysis=null,bg='checker',channels=[true,true,true,true],scale=1;
+  input.addEventListener('change',()=>{selected=input.files?.[0]||null;decode.disabled=!selected;status.textContent=selected?'Đã chọn: '+selected.name+' ('+fmt(selected.size)+' byte).':'Chưa chọn tệp.';tools.style.display='none';});
+  const render=()=>{
+   if(!source)return;
+   const out=new Uint8ClampedArray(source.length);
+   for(let i=0;i<source.length;i+=4){
+    out[i]=channels[0]?source[i]:0;out[i+1]=channels[1]?source[i+1]:0;out[i+2]=channels[2]?source[i+2]:0;out[i+3]=channels[3]?source[i+3]:255;
+   }
+   const ctx=canvas.getContext('2d',{alpha:true});ctx.putImageData(new ImageData(out,a.w,a.h),0,0);
+   canvas.style.width=(a.w*scale)+'px';canvas.style.height=(a.h*scale)+'px';
+   const blobCanvas=document.createElement('canvas');blobCanvas.width=a.w;blobCanvas.height=a.h;
+   blobCanvas.getContext('2d').putImageData(new ImageData(out,a.w,a.h),0,0);
+   blobCanvas.toBlob(blob=>{if(!blob)return;const old=save.dataset.url;if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(blob);save.href=url;save.dataset.url=url;save.style.display='inline-block';},'image/png');
+  };
+  card.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>{bg=b.dataset.bg;preview.className='preview bg-'+bg;card.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('active',x===b));}));
+  card.querySelectorAll('[data-channel]').forEach(c=>c.addEventListener('change',()=>{channels[Number(c.dataset.channel)]=c.checked;render();}));
+  zoom.addEventListener('input',()=>{scale=Number(zoom.value);zoomLabel.textContent=scale+'×';render();});
+  decode.addEventListener('click',async()=>{
+   if(!selected)return;decode.disabled=true;status.textContent='Đang đọc, giải mã và thống kê…';
    try{
-    const expected=((a.w+3)>>2)*((a.h+3)>>2)*16;
-    if(selected.size!==expected)throw new Error('Sai kích thước tệp. Cần '+expected+' byte.');
-    const compressed=new Uint8Array(await selected.arrayBuffer());
-    const rgba=decodeBC7(compressed,a.w,a.h);
+    const expected=((a.w+3)>>2)*((a.h+3)>>2)*16;if(selected.size!==expected)throw new Error('Sai kích thước tệp. Cần '+fmt(expected)+' byte.');
+    const compressed=new Uint8Array(await selected.arrayBuffer());const rgba=decodeBC7(compressed,a.w,a.h);
     if(!rgba||rgba.length!==a.w*a.h*4)throw new Error('Dữ liệu giải mã không đúng kích thước RGBA.');
-    canvas.width=a.w;canvas.height=a.h;
-    const ctx=canvas.getContext('2d',{alpha:true});
-    ctx.putImageData(new ImageData(new Uint8ClampedArray(rgba),a.w,a.h),0,0);
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-    if(!blob)throw new Error('Không tạo được PNG.');
-    const url=URL.createObjectURL(blob);save.href=url;save.style.display='inline-block';preview.style.display='block';
-    status.textContent='Giải mã thành công · PNG '+blob.size.toLocaleString('vi-VN')+' byte.';
+    source=new Uint8ClampedArray(rgba);const total=a.w*a.h;let transparent=0,opaque=0,white=0,black=0,colored=0,partial=0;
+    for(let i=0;i<source.length;i+=4){const r=source[i],g=source[i+1],b=source[i+2],al=source[i+3];if(al===0)transparent++;else{opaque++;if(r>=245&&g>=245&&b>=245)white++;if(r<=10&&g<=10&&b<=10)black++;if(Math.max(r,g,b)-Math.min(r,g,b)>24)colored++;}if(al>0&&al<255)partial++;}
+    analysis={total,transparent,opaque,white,black,colored,partial,sourceBytes:selected.size};
+    const rows=[['Tổng điểm ảnh',total],['Trong suốt hoàn toàn',transparent],['Có độ đục',opaque],['Pixel gần trắng (RGB ≥ 245)',white],['Pixel gần đen (RGB ≤ 10)',black],['Pixel có sắc màu',colored],['Alpha bán trong suốt',partial]];
+    stats.innerHTML=rows.map(([n,v])=>'<div class="stat">'+n+'<strong>'+fmt(v)+' ('+(v/total*100).toFixed(2)+'%)</strong></div>').join('');
+    tools.style.display='block';preview.style.display='block';render();status.textContent='Phân tích thành công · '+fmt(total)+' điểm ảnh · BC7 '+fmt(selected.size)+' byte.';
    }catch(e){status.textContent='Lỗi: '+(e?.message||String(e));}
-   finally{button.disabled=false;}
+   finally{decode.disabled=false;}
+  });
+  card.querySelector('.report').addEventListener('click',()=>{
+   if(!analysis)return;const x=analysis;const lines=['PAX STUDIO — BÁO CÁO PHÂN TÍCH ATLAS BC7','Tên: '+a.name,'Tệp: '+a.file,'Kích thước: '+a.w+' × '+a.h,'Dung lượng BC7: '+fmt(x.sourceBytes)+' byte','Tổng điểm ảnh: '+fmt(x.total),'Trong suốt hoàn toàn: '+fmt(x.transparent)+' ('+(x.transparent/x.total*100).toFixed(2)+'%)','Có độ đục: '+fmt(x.opaque)+' ('+(x.opaque/x.total*100).toFixed(2)+'%)','Pixel gần trắng: '+fmt(x.white)+' ('+(x.white/x.total*100).toFixed(2)+'%)','Pixel gần đen: '+fmt(x.black)+' ('+(x.black/x.total*100).toFixed(2)+'%)','Pixel có sắc màu: '+fmt(x.colored)+' ('+(x.colored/x.total*100).toFixed(2)+'%)','Alpha bán trong suốt: '+fmt(x.partial)+' ('+(x.partial/x.total*100).toFixed(2)+'%)','','Lưu ý: thống kê dựa trên RGBA sau giải mã BC7. Không chứng minh cách Unity sử dụng, ghép hoặc hiển thị Atlas.'];
+   const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='PAX_'+a.id+'_Atlas_Report.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
  }
-}catch(e){app.innerHTML='<div class="notice">Không tải được bộ giải mã. Kiểm tra kết nối Internet rồi tải lại trang.<br>'+String(e)+'</div>';}
+}catch(e){app.innerHTML='<div class="notice">Không tải được bộ giải mã. Kiểm tra Internet rồi tải lại trang.<br>'+String(e)+'</div>';}
 </script>
 </body>
 </html>
