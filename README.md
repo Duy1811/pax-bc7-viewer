@@ -21,11 +21,15 @@ Báo cáo gồm tổng số điểm ảnh, điểm ảnh trong suốt hoàn toà
 
 Các ngưỡng thống kê: gần trắng RGB ≥ 245; gần đen RGB ≤ 10; pixel có sắc màu khi chênh lệch kênh RGB lớn hơn 24.
 
-## Phát hiện vùng hình
+## Phân tích vùng hình — V1.2
 
-Công cụ quét mặt nạ Alpha bằng thuật toán thành phần liên thông 8 hướng. Mặc định nhận pixel có Alpha > 8 và bỏ vùng nhỏ hơn 12 pixel. Có thể thay đổi cả hai ngưỡng. Kết quả cung cấp hộp giới hạn (bounding box), tọa độ, kích thước và diện tích pixel; cho phép xuất danh sách TXT và từng ảnh PNG cắt theo khung vùng.
+- Chọn liên thông 4 hướng hoặc 8 hướng trên mặt nạ Alpha.
+- Ngưỡng Alpha và diện tích tối thiểu có thể điều chỉnh.
+- Đo tọa độ X/Y, chiều rộng/cao, số hàng/cột có pixel, số pixel lớn nhất trên một hàng/cột và mật độ pixel trong khung.
+- Ước lượng số pixel trong suốt bị bao kín trong khung (lỗ kín), bằng dò liên thông 4 hướng từ biên ngoài.
+- Tạo ảnh Atlas có khung và số thứ tự vùng; xuất báo cáo TXT chi tiết; tải từng vùng theo khung chữ nhật PNG.
 
-**Giới hạn quan trọng:** một vùng liên thông không đồng nghĩa chắc chắn với một sprite. Các sprite chạm nhau có thể bị gộp; một sprite có lỗ hoặc phần rời có thể được chia thành nhiều vùng. Đây là công cụ tạo ứng viên để kiểm tra, không phải bộ giải mã cấu trúc Sprite/Unity.
+**Giới hạn quan trọng:** vùng liên thông không đồng nghĩa chắc chắn với một sprite. Hai sprite chạm nhau có thể bị gộp; một sprite rời có thể bị chia thành nhiều vùng. Số pixel lỗ kín là chỉ số hình học, không phải xác định lỗ của mô hình 3D hay cấu trúc Unity. Công cụ không đọc Sprite metadata, pivot, mesh hoặc UV.
 
 ## Quyền riêng tư
 
