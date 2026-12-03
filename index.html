@@ -109,8 +109,8 @@ try{
     while(head<tail){
      const p=queue[head++],x=p%a.w,y=(p/a.w)|0;area++;
      if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
-     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
-      if(dx===0&&dy===0)continue;const nx=x+dx,ny=y+dy;
+     for(const [dx,dy] of dirs){
+      const nx=x+dx,ny=y+dy;
       if(nx<0||ny<0||nx>=a.w||ny>=a.h)continue;
       const q=ny*a.w+nx;if(seen[q])continue;seen[q]=1;
       if(source[q*4+3]>threshold)queue[tail++]=q;
