@@ -135,7 +135,7 @@ try{
   };
   const showComponents=()=>{
    components=components.map(componentDetails);
-   spriteList.innerHTML=components.map(c=>'<div class="sprite-row"><strong>#'+c.id+'</strong><span>X: '+c.x+' · Y: '+c.y+'<br>Rộng: '+c.w+' · Cao: '+c.h+' · Pixel: '+fmt(c.area)+'<br>Mật độ: '+c.density.toFixed(1)+'% · Lỗ kín: '+fmt(c.holes)+'</span><button data-sprite="'+c.id+'">Tải PNG</button></div>').join('');
+   spriteList.innerHTML=components.map(c=>'<div class="sprite-row"><strong>#'+c.id+'</strong><span>X: '+c.x+' · Y: '+c.y+'<br>Rộng: '+c.w+' · Cao: '+c.h+' · Pixel: '+fmt(c.area)+'<br>Mật độ: '+c.density.toFixed(1)+'% · Hàng/Cột: '+c.activeRows+'/'+c.activeCols+' · Max hàng/cột: '+c.maxRow+'/'+c.maxCol+' · Lỗ kín: '+fmt(c.holes)+'</span><button data-sprite="'+c.id+'">Tải PNG</button></div>').join('');
    const mode=card.querySelector('.connectivity').value; spriteSummary.textContent='Tìm thấy '+fmt(components.length)+' vùng · nối '+mode+' hướng · sắp xếp theo diện tích. Mật độ = pixel có Alpha vượt ngưỡng / diện tích khung.';
    spriteList.querySelectorAll('[data-sprite]').forEach(b=>b.addEventListener('click',()=>{
     const c=components.find(v=>v.id===Number(b.dataset.sprite));if(!c)return;
