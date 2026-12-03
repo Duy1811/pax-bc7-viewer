@@ -153,9 +153,9 @@ try{
   card.querySelector('.sprite-report').addEventListener('click',()=>{
    if(!components.length){spriteSummary.textContent='Chưa có kết quả. Hãy chọn Phát hiện vùng trước.';return;}
    const threshold=Math.max(0,Math.min(254,Number(card.querySelector('.alpha-threshold').value)||0));
-   const lines=['PAX STUDIO — DANH SÁCH VÙNG HÌNH ỨNG VIÊN','Atlas: '+a.name,'Tệp: '+a.file,'Kích thước Atlas: '+a.w+' × '+a.h,'Ngưỡng Alpha: > '+threshold,'Diện tích tối thiểu: '+(Number(card.querySelector('.min-area').value)||1),'Số vùng: '+components.length,'','STT | X | Y | Rộng | Cao | Số pixel'];
-   components.forEach(c=>lines.push([c.id,c.x,c.y,c.w,c.h,c.area].join(' | ')));
-   lines.push('','Lưu ý: vùng liên thông theo 8 hướng trên mặt nạ Alpha. Một vùng có thể chứa nhiều sprite, hoặc sprite có thể bị chia thành nhiều vùng. Cần đối chiếu trực quan và dữ liệu Unity trước khi kết luận.');
+   const lines=['PAX STUDIO — BÁO CÁO PHÂN TÍCH VÙNG SPRITE ỨNG VIÊN','Atlas: '+a.name,'Tệp: '+a.file,'Kích thước: '+a.w+' × '+a.h,'Ngưỡng Alpha: > '+threshold,'Diện tích tối thiểu: '+(Number(card.querySelector('.min-area').value)||1),'Kiểu nối: '+card.querySelector('.connectivity').value+' hướng','Số vùng: '+components.length,'','STT | X | Y | Rộng | Cao | Pixel | Mật độ % | Hàng có pixel | Cột có pixel | Max pixel/hàng | Max pixel/cột | Pixel lỗ kín'];
+   components.forEach(c=>lines.push([c.id,c.x,c.y,c.w,c.h,c.area,c.density.toFixed(2),c.activeRows,c.activeCols,c.maxRow,c.maxCol,c.holes].join(' | ')));
+   lines.push('','Lưu ý: lỗ kín được tính trong khung chữ nhật bằng dò pixel Alpha không vượt ngưỡng, liên thông 4 hướng với biên ngoài. Đây là chỉ số hình học, không xác định sprite Unity. Các vùng liên thông có thể chứa nhiều sprite hoặc một sprite có thể bị chia thành nhiều vùng.');
    const blob=new Blob(['\\ufeff'+lines.join('\\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='PAX_'+a.id+'_Sprite_Analysis_V1.2.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
   });
   card.querySelector('.report').addEventListener('click',()=>{
