@@ -97,7 +97,9 @@ try{
    if(!source)return [];
    const threshold=Math.max(0,Math.min(254,Number(card.querySelector('.alpha-threshold').value)||0));
    const minArea=Math.max(1,Number(card.querySelector('.min-area').value)||1);
-   const connectivity=Number(card.querySelector('.connectivity').value);\n   const dirs=connectivity===4?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];\n   const total=a.w*a.h,seen=new Uint8Array(total),queue=new Int32Array(total),found=[];
+   const connectivity=Number(card.querySelector('.connectivity').value);
+   const dirs=connectivity===4?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+   const total=a.w*a.h,seen=new Uint8Array(total),queue=new Int32Array(total),found=[];
    for(let start=0;start<total;start++){
     if(seen[start])continue;
     const alpha=source[start*4+3];
